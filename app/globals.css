@@ -1,26 +1,216 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
+  --font-mono: var(--font-space-mono), "Space Mono", monospace;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+
+  --color-cream: #FAF6EE;
+  --color-cream-card: #FFFDF8;
+  --color-cream-dark: #EFE8D6;
+  --color-crimson: #8F1D1D;
+  --color-crimson-dark: #661010;
+  --color-crimson-light: #B82C2C;
+  --color-brass: #C69234;
+  --color-brass-light: #E0B55E;
+  --color-iron: #1C1917;
+  --color-iron-soft: #4A4641;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --font-sans: var(--font-sans);
+  --color-cream: #FAF6EE;
+  --color-cream-card: #FFFDF8;
+  --color-cream-dark: #EFE8D6;
+  --color-crimson: #8F1D1D;
+  --color-crimson-dark: #661010;
+  --color-crimson-light: #B82C2C;
+  --color-brass: #C69234;
+  --color-brass-light: #E0B55E;
+  --color-iron: #1C1917;
+  --color-iron-soft: #4A4641;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF6EE;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #FAF6EE;
+  color: #1C1917;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Railway Track Custom Scrollbar - Lightweight pure CSS */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #EFE8D6;
+  border-left: 1px solid #D6CCB8;
+}
+::-webkit-scrollbar-thumb {
+  background: #8F1D1D;
+  border-radius: 4px;
+  border: 2px solid #EFE8D6;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #661010;
+}
+
+/* Typography Utility Classes */
+.font-serif-vintage {
+  font-family: var(--font-serif);
+}
+
+.font-mono-rail {
+  font-family: var(--font-mono);
+}
+
+.font-sans-editorial {
+  font-family: var(--font-sans);
+}
+
+/* Tactile Vintage Paper Grain Overlay (Hardware accelerated, tiny footprint) */
+.paper-texture {
+  background-color: #FAF6EE;
+  background-image: radial-gradient(#1C1917 0.45px, transparent 0.45px), radial-gradient(#1C1917 0.45px, #FAF6EE 0.45px);
+  background-size: 18px 18px;
+  background-position: 0 0, 9px 9px;
+  background-blend-mode: multiply;
+  opacity: 0.98;
+}
+
+/* Animated Steam Puffs (Pure GPU CSS transforms, runs effortlessly at 60fps) */
+@keyframes steamPuff1 {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(-18px, -45px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes steamPuff2 {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate(-26px, -55px) scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes steamPuff3 {
+  0% {
+    transform: translate(0, 0) scale(0.7);
+    opacity: 0.8;
+  }
+  60% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-34px, -65px) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-steam-1 {
+  animation: steamPuff1 2.2s infinite ease-out;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.animate-steam-2 {
+  animation: steamPuff2 2.6s infinite ease-out 0.8s;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+.animate-steam-3 {
+  animation: steamPuff3 3s infinite ease-out 1.5s;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+/* Retro Ticket Perforation border helper */
+.perforated-border {
+  background-image: radial-gradient(circle at 10px 10px, transparent 6px, #FFFDF8 6px);
+}
+
+/* Desk Grid-Paper Background (Matches reference screenshot) */
+.desk-grid {
+  background-color: #F7F5EE;
+  background-image: 
+    linear-gradient(to right, rgba(28, 25, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(28, 25, 23, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Chrome Binder Ring Metallic Gradient */
+.chrome-ring {
+  background: linear-gradient(
+    135deg,
+    #6B7280 0%,
+    #D1D5DB 25%,
+    #FFFFFF 45%,
+    #9CA3AF 70%,
+    #374151 100%
+  );
+  box-shadow: 2px 4px 6px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Leather Texture with Contrast Stitching */
+.leather-spine {
+  background-color: #242220;
+  background-image: radial-gradient(#1A1816 1px, transparent 1px);
+  background-size: 4px 4px;
+  box-shadow: inset -4px 0 8px rgba(0, 0, 0, 0.6), 8px 0 16px rgba(0, 0, 0, 0.3);
+}
+
+.leather-strap {
+  background-color: #2D2B29;
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.35);
+  border-bottom: 1.5px dashed rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* CRT Screen Scanline effect */
+.crt-screen {
+  background: radial-gradient(circle at 50% 50%, #222831 0%, #111317 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-screen::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 3px, 4px 100%;
+  pointer-events: none;
+}
+
+/* Washi / Masking Tape Strip */
+.masking-tape {
+  background: rgba(247, 237, 196, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  border-left: 2px dashed rgba(200, 180, 140, 0.4);
+  border-right: 2px dashed rgba(200, 180, 140, 0.4);
 }
