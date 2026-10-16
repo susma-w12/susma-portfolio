@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from "react";
@@ -123,13 +124,13 @@ export default function TelegraphContact() {
             </a>
 
             <a
-              href="https://linkedin.com/in/susmasyangdan"
+              href="https://www.linkedin.com/in/susma-syangdan-43392a34a/"
               target="_blank"
               rel="noreferrer"
               className="px-4 py-2.5 rounded-xl bg-[#FFFDF8] border-2 border-[#0A66C2] text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all font-mono text-xs font-bold flex items-center gap-2 shadow-2xs"
             >
               <LinkedinIcon size={18} />
-              <span>LinkedIn / susmasyangdan</span>
+              <span>LinkedIn: Susma Syangdan</span>
               <ExternalLink size={12} className="opacity-60" />
             </a>
 

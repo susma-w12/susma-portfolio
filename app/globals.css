@@ -4,6 +4,7 @@
   --font-serif: var(--font-fraunces), "Fraunces", Georgia, serif;
   --font-mono: var(--font-space-mono), "Space Mono", monospace;
   --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-handwriting: var(--font-caveat), "Caveat", cursive, sans-serif;
 
   --color-cream: #FAF6EE;
   --color-cream-card: #FFFDF8;
@@ -21,6 +22,7 @@
   --font-serif: var(--font-serif);
   --font-mono: var(--font-mono);
   --font-sans: var(--font-sans);
+  --font-handwriting: var(--font-handwriting);
   --color-cream: #FAF6EE;
   --color-cream-card: #FFFDF8;
   --color-cream-dark: #EFE8D6;
@@ -31,6 +33,10 @@
   --color-brass-light: #E0B55E;
   --color-iron: #1C1917;
   --color-iron-soft: #4A4641;
+}
+
+.font-handwriting {
+  font-family: var(--font-caveat), "Caveat", cursive, sans-serif;
 }
 
 html {
@@ -214,3 +220,27 @@ body {
   border-left: 2px dashed rgba(200, 180, 140, 0.4);
   border-right: 2px dashed rgba(200, 180, 140, 0.4);
 }
+
+/* VHS Tracking Glitch Bar Roll */
+@keyframes vhsTracking {
+  0% {
+    top: -25%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    top: 120%;
+    opacity: 0;
+  }
+}
+
+.animate-vhs-tracking {
+  animation: vhsTracking 4.8s infinite linear;
+  will-change: top, opacity;
+}
+

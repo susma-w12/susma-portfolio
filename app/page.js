@@ -20,7 +20,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen desk-grid text-[#1C1917] selection:bg-[#8F1D1D] selection:text-[#FAF6EE] relative overflow-x-hidden flex flex-col justify-center items-center py-6">
+    <main className="min-h-screen desk-grid text-[#1C1917] selection:bg-[#8F1D1D] selection:text-[#FAF6EE] relative overflow-x-hidden flex flex-col justify-start items-center pt-1.5 sm:pt-2.5 pb-3">
       <AnimatePresence mode="wait">
         {currentView === "train" ? (
           <motion.div

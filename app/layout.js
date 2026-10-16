@@ -1,4 +1,4 @@
-import { Fraunces, Space_Mono, Inter } from "next/font/google";
+import { Fraunces, Space_Mono, Inter, Caveat } from "next/font/google";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -17,6 +17,13 @@ const spaceMono = Space_Mono({
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["500", "700"],
   display: "swap",
 });
 
@@ -42,7 +49,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${spaceMono.variable} ${inter.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${spaceMono.variable} ${inter.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full font-sans bg-[#FAF6EE] text-[#1C1917] selection:bg-[#8F1D1D] selection:text-[#FAF6EE]">
         {children}
